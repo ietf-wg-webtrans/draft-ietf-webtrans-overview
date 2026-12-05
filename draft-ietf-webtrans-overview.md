@@ -527,6 +527,15 @@ TLS-based authentication capabilities such as client certificates and custom
 validation of server certificates, including validation using a client-specified
 set of server certificate hashes.
 
+Flow control limits the streams and data that a peer can use at any one time,
+not the state that an implementation maintains for them.  An implementation can
+hold state for a stream or session after it ends, such as a record of the
+stream, data that the application has not yet read, or work that has not
+finished.  A peer that keeps opening and closing streams within its limits can
+make that state grow for as long as the connection lasts.  Implementations need
+to bound this state, and take it into account before granting more flow control
+credit.
+
 # IANA Considerations
 
 There are no requests to IANA in this document.
