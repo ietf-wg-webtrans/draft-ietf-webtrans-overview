@@ -5,8 +5,8 @@
 WEBTRANS                                                      E. Kinnear
 Internet-Draft                                                Apple Inc.
 Intended status: Standards Track                             V. Vasiliev
-Expires: 6 May 2027                                               Google
-                                                         2 November 2026
+Expires: 20 June 2027                                             Google
+                                                        17 December 2026
 
 
                   The WebTransport Protocol Framework
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -590,6 +590,16 @@ Table of Contents
    certificates and custom validation of server certificates, including
    validation using a client-specified set of server certificate hashes.
 
+   Flow control limits the streams and data that a peer can use at any
+   one time, not the state that an implementation maintains for them.
+   An implementation can hold state for a stream or session after it
+   ends, such as a record of the stream, data that the application has
+   not yet read, or work that has not finished.  A peer that keeps
+   opening and closing streams within its limits can make that state
+   grow for as long as the connection lasts.  Implementations need to
+   bound this state, and take it into account before granting more flow
+   control credit.
+
 7.  IANA Considerations
 
    There are no requests to IANA in this document.
@@ -627,7 +637,7 @@ Table of Contents
 
 8.2.  Informative References
 
-   [CSP]      W3C, "Content Security Policy Level 3", November 2026,
+   [CSP]      W3C, "Content Security Policy Level 3", December 2026,
               <https://www.w3.org/TR/CSP/>.
 
    [RFC5681]  Allman, M., Paxson, V., and E. Blanton, "TCP Congestion
